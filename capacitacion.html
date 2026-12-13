@@ -12,7 +12,7 @@
         .header-title { font-size: 24px; font-weight: 900; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         .back-btn { font-size: 20px; color: var(--primary); cursor: pointer; text-decoration: none; }
         
-        /* Tarjetas de Cursos */
+        /* Tarjetas de Cursos / Módulos */
         .course-card { background: white; border-radius: 20px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid var(--border-light); cursor: pointer; transition: 0.2s; }
         .course-card:active { transform: scale(0.98); }
         .course-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 28px; margin-right: 16px; flex-shrink: 0; }
@@ -27,170 +27,198 @@
         .progress-fill { height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.3s; }
         .progress-text { font-size: 12px; font-weight: 800; color: var(--primary); }
         
-        .btn-action { background: var(--c-purple); color: var(--primary); border: none; padding: 6px 12px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+        .btn-action { background: var(--c-purple); color: var(--primary); border: none; padding: 6px 12px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit; }
         .btn-action.primary { background: var(--primary); color: white; }
 
         /* Vistas internas (ocultas por defecto) */
-        .sub-view { display: none; padding-bottom: 40px; }
+        .sub-view { display: none; padding-bottom: 100px; }
         .active-view { display: block; }
         
-        /* Detalle del curso */
-        .hero-img { width: 100%; height: 160px; border-radius: 24px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; font-size: 70px; color: white; }
+        /* Detalle del módulo */
+        .hero-img { width: 100%; height: 150px; border-radius: 24px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; font-size: 64px; color: white; }
         .class-list { margin-top: 20px; }
-        .class-item { display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-light); cursor: pointer; }
-        .play-icon { color: var(--primary); font-size: 20px; margin-right: 16px; }
-        .class-title { flex: 1; font-size: 15px; font-weight: 700; color: var(--text-dark); }
-        .class-duration { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+        .class-item { display: flex; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-light); cursor: pointer; }
+        .class-item:last-child { border-bottom: none; }
+        .play-icon { color: var(--primary); font-size: 18px; margin-right: 14px; width: 22px; text-align: center; }
+        .class-title { flex: 1; font-size: 14px; font-weight: 700; color: var(--text-dark); }
+        .class-duration { font-size: 12px; color: var(--text-muted); font-weight: 700; }
         
-        /* Video de clase */
-        .video-player { width: 100%; height: 220px; background: #111; border-radius: 20px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; color: white; font-size: 40px; position: relative; }
-        .video-player img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; opacity: 0.7; }
-        .video-player i { position: absolute; z-index: 2; text-shadow: 0 4px 10px rgba(0,0,0,0.5); cursor: pointer;}
-        .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 20px; }
-        .dot { width: 8px; height: 8px; background: var(--border-light); border-radius: 50%; }
-        .dot.active { background: var(--primary); }
+        /* Reproductor de Video */
+        .video-player { width: 100%; background: #111; border-radius: 20px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+        .video-player video { width: 100%; max-height: 260px; display: block; background: #000; border-radius: 20px; }
+        .video-error { display: none; padding: 24px 16px; text-align: center; color: #F9FAFB; font-size: 13px; font-weight: 700; line-height: 1.4; }
+        .video-error code { background: rgba(255,255,255,0.15); padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+
+        .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 18px; }
+        .dot { width: 8px; height: 8px; background: var(--border-light); border-radius: 50%; transition: 0.2s; }
+        .dot.active { background: var(--primary); width: 20px; border-radius: 8px; }
         
         .learning-points { background: #F8F9FE; padding: 16px; border-radius: 16px; margin-bottom: 20px; }
-        .learning-points h4 { margin-bottom: 12px; color: var(--text-dark); }
-        .learning-points ul { list-style: none; }
-        .learning-points li { display: flex; gap: 10px; font-size: 14px; margin-bottom: 8px; color: var(--text-muted); }
+        .learning-points h4 { margin: 0 0 12px 0; color: var(--text-dark); }
+        .learning-points ul { list-style: none; padding: 0; margin: 0; }
+        .learning-points li { display: flex; gap: 10px; font-size: 14px; margin-bottom: 8px; color: var(--text-muted); font-weight: 700; }
+        .learning-points li:last-child { margin-bottom: 0; }
         .learning-points li i { color: #10B981; margin-top: 2px; }
 
         /* Estilos del Cuestionario (Quiz) */
-        .quiz-question { font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 20px; text-align: center; }
-        .quiz-option { width: 100%; background: white; border: 2px solid var(--border-light); padding: 16px; border-radius: 16px; font-size: 15px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; cursor: pointer; text-align: left; transition: 0.3s; }
+        .quiz-question { font-size: 17px; font-weight: 800; color: var(--text-dark); margin-bottom: 18px; line-height: 1.4; }
+        .quiz-option { width: 100%; background: white; border: 2px solid var(--border-light); padding: 14px 16px; border-radius: 16px; font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; cursor: pointer; text-align: left; transition: 0.2s; font-family: inherit; line-height: 1.35; }
         .quiz-option:hover { border-color: var(--primary); color: var(--primary); }
         .quiz-option.correct { background: #D1FAE5; border-color: #10B981; color: #047857; }
         .quiz-option.wrong { background: #FEE2E2; border-color: #EF4444; color: #B91C1C; }
 
+        /* Caja de Explicación */
+        .explanation-box { display: none; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 16px; padding: 14px 16px; margin-top: 6px; margin-bottom: 16px; animation: fadeIn 0.25s ease; }
+        .explanation-box h5 { margin: 0 0 6px 0; font-size: 13px; font-weight: 900; color: #047857; display: flex; align-items: center; gap: 6px; }
+        .explanation-box p { margin: 0; font-size: 13px; font-weight: 700; color: #065F46; line-height: 1.45; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
         /* Mascota y mensajes */
-        .mascot-box { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 30px; }
-        .mascot-img { font-size: 50px; }
-        .speech-bubble { background: white; padding: 16px; border-radius: 20px 20px 20px 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-light); font-size: 14px; font-weight: 700; color: var(--text-dark); flex: 1; }
+        .mascot-box { display: flex; gap: 14px; align-items: flex-end; margin-bottom: 20px; }
+        .mascot-img { font-size: 46px; line-height: 1; }
+        .speech-bubble { background: white; padding: 14px 16px; border-radius: 20px 20px 20px 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-light); font-size: 13px; font-weight: 700; color: var(--text-dark); flex: 1; line-height: 1.35; }
         
         /* Botones fijos inferiores */
-        .fixed-bottom-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 380px; background: var(--primary); color: white; text-align: center; padding: 16px; border-radius: 20px; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; box-shadow: 0 8px 20px rgba(91, 77, 200, 0.3); border: none; }
+        .fixed-bottom-btn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 380px; background: var(--primary); color: white; text-align: center; padding: 16px; border-radius: 20px; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; box-shadow: 0 8px 20px rgba(91, 77, 200, 0.3); border: none; font-family: inherit; box-sizing: border-box; }
         .fixed-bottom-btn:disabled { background: var(--text-muted); box-shadow: none; cursor: not-allowed; }
         
         .success-screen { text-align: center; padding-top: 40px; }
-        .success-screen .mascot-img { font-size: 120px; margin-bottom: 20px; display: block; }
+        .success-screen .mascot-img { font-size: 110px; margin-bottom: 20px; display: block; }
     </style>
 </head>
 <body>
 <div class="app-container">
     
-    <!-- VISTA 1: LISTA DE CURSOS -->
+    <!-- VISTA 1: LISTA DE MÓDULOS -->
     <div id="view-list" class="view-container active-view">
         <div class="header-title">
             <a href="index.html" class="back-btn"><i class="fas fa-chevron-left"></i></a>
             Cursos disponibles
         </div>
 
-        <div class="course-card" onclick="openCourse('financiera')">
-            <div class="course-icon" style="background: var(--c-green-light); color: #047857;"><i class="fas fa-wallet"></i></div>
+        <div class="course-card" onclick="openCourse('modulo1')">
+            <div class="course-icon" style="background: var(--c-green-light); color: #047857;"><i class="fas fa-balance-scale"></i></div>
             <div class="course-info">
-                <h3>Educación Financiera Básica</h3>
-                <p>Aprende a manejar tu dinero, entender la economía y tomar mejores decisiones.</p>
-                <div class="course-meta"><span><i class="far fa-clock"></i> 40 min</span> <span><i class="fas fa-signal"></i> Básico</span></div>
+                <h3>Módulo 1: Costos vs. Gastos</h3>
+                <p>Aprende a diferenciar costos y gastos y dónde se registra cada uno en contabilidad.</p>
+                <div class="course-meta">
+                    <span><i class="far fa-play-circle"></i> Video 1 min</span>
+                    <span><i class="far fa-question-circle"></i> 3 preguntas</span>
+                </div>
                 <div class="progress-container">
-                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 60%;"></div></div>
-                    <span class="progress-text">60%</span>
-                    <button class="btn-action primary">Continuar <i class="fas fa-chevron-right"></i></button>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="prog-bar-modulo1" style="width: 0%;"></div></div>
+                    <span class="progress-text" id="prog-txt-modulo1">0%</span>
+                    <button class="btn-action primary" id="prog-btn-modulo1">Iniciar <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </div>
 
-        <div class="course-card" onclick="openCourse('gestion')">
-            <div class="course-icon" style="background: var(--c-orange); color: #D97706;"><i class="fas fa-store"></i></div>
+        <div class="course-card" onclick="openCourse('modulo2')">
+            <div class="course-icon" style="background: var(--c-orange); color: #D97706;"><i class="fas fa-sliders-h"></i></div>
             <div class="course-info">
-                <h3>Gestión de tu Negocio</h3>
-                <p>Organiza tu negocio y mejora tu planificación diaria.</p>
-                <div class="course-meta"><span><i class="far fa-clock"></i> 35 min</span> <span><i class="fas fa-signal"></i> Básico</span></div>
+                <h3>Módulo 2: Costos Fijos y Variables</h3>
+                <p>Identifica qué costos se mantienen constantes y cuáles cambian según tu producción.</p>
+                <div class="course-meta">
+                    <span><i class="far fa-play-circle"></i> Video 1 min</span>
+                    <span><i class="far fa-question-circle"></i> 1 pregunta</span>
+                </div>
                 <div class="progress-container">
-                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 0%;"></div></div>
-                    <button class="btn-action">Iniciar <i class="fas fa-chevron-right"></i></button>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="prog-bar-modulo2" style="width: 0%;"></div></div>
+                    <span class="progress-text" id="prog-txt-modulo2">0%</span>
+                    <button class="btn-action" id="prog-btn-modulo2">Iniciar <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </div>
 
-        <div class="course-card" onclick="openCourse('economia')">
-            <div class="course-icon" style="background: var(--c-blue); color: #1D4ED8;"><i class="fas fa-chart-line"></i></div>
+        <div class="course-card" onclick="openCourse('modulo3')">
+            <div class="course-icon" style="background: var(--c-blue); color: #1D4ED8;"><i class="fas fa-piggy-bank"></i></div>
             <div class="course-info">
-                <h3>Economía para Emprendedores</h3>
-                <p>Domina conceptos de rentabilidad, punto de equilibrio e inflación.</p>
-                <div class="course-meta"><span><i class="far fa-clock"></i> 55 min</span> <span><i class="fas fa-signal"></i> Avanzado</span></div>
+                <h3>Módulo 3: Presupuesto y Ahorro</h3>
+                <p>Planifica tus ingresos y gastos para evitar deudas e integrar el ahorro desde el inicio.</p>
+                <div class="course-meta">
+                    <span><i class="far fa-play-circle"></i> Video 1 min</span>
+                    <span><i class="far fa-question-circle"></i> 2 preguntas</span>
+                </div>
                 <div class="progress-container">
-                    <div class="progress-bar-bg"><div class="progress-fill" style="width: 0%;"></div></div>
-                    <button class="btn-action">Iniciar <i class="fas fa-chevron-right"></i></button>
+                    <div class="progress-bar-bg"><div class="progress-fill" id="prog-bar-modulo3" style="width: 0%;"></div></div>
+                    <span class="progress-text" id="prog-txt-modulo3">0%</span>
+                    <button class="btn-action" id="prog-btn-modulo3">Iniciar <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- VISTA 2: DETALLE DEL CURSO (Dinámico) -->
+    <!-- VISTA 2: DETALLE DEL MÓDULO -->
     <div id="view-detail" class="view-container sub-view">
-        <div class="header-title" style="font-size: 20px;">
+        <div class="header-title" style="font-size: 19px;">
             <i class="fas fa-chevron-left back-btn" onclick="showView('view-list')"></i>
-            <span id="detail-title">Nombre del curso</span>
+            <span id="detail-title">Nombre del módulo</span>
         </div>
         
         <div id="detail-hero" class="hero-img"></div>
-        <p id="detail-desc" style="color: var(--text-muted); font-weight: 700; font-size: 15px; margin-bottom: 20px;"></p>
+        <p id="detail-desc" style="color: var(--text-muted); font-weight: 700; font-size: 14px; margin-bottom: 20px; line-height: 1.45;"></p>
         
         <div class="class-list">
-            <h4 style="color: var(--text-dark); margin-bottom: 10px;">Contenido del curso:</h4>
+            <h4 style="color: var(--text-dark); margin-bottom: 10px;">Ruta de aprendizaje:</h4>
             <div id="classes-container">
                 <!-- Se llena con JS -->
             </div>
         </div>
 
-        <button class="fixed-bottom-btn" onclick="openVideo()">Comenzar clase</button>
+        <button class="fixed-bottom-btn" onclick="openVideo()">
+            <i class="fas fa-play"></i> Ver video de la clase
+        </button>
     </div>
 
-    <!-- VISTA 3: REPRODUCTOR DE CLASE -->
+    <!-- VISTA 3: REPRODUCTOR DE VIDEO (ANTES DE LAS PREGUNTAS) -->
     <div id="view-video" class="view-container sub-view">
-        <div class="header-title" style="justify-content: space-between; font-size: 18px;">
+        <div class="header-title" style="justify-content: space-between; font-size: 17px;">
             <i class="fas fa-chevron-left back-btn" onclick="showView('view-detail')"></i>
-            Clase 1 de 5
+            <span id="video-step-label">Paso 1: Video</span>
             <i class="fas fa-times back-btn" onclick="showView('view-list')"></i>
         </div>
         
-        <div class="dots">
-            <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        </div>
+        <div class="dots" id="video-dots"></div>
 
-        <h2 id="video-title" style="font-size: 22px; font-weight: 900; color: var(--text-dark); margin-bottom: 16px;">Título de Clase</h2>
+        <h2 id="video-title" style="font-size: 20px; font-weight: 900; color: var(--text-dark); margin-bottom: 14px;">Título del Módulo</h2>
         
         <div class="video-player">
-            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Profesora">
-            <i class="fas fa-play-circle" onclick="openQuiz()"></i>
+            <video id="clase-video" controls playsinline preload="metadata">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+            <div id="video-error-msg" class="video-error">
+                <i class="fas fa-video-slash" style="font-size: 24px; margin-bottom: 8px; display: block;"></i>
+                No se encontró el archivo <code id="video-path-txt"></code>.<br>
+                Verifica que esté subido en tu repositorio junto a <code>capacitacion.html</code> (o dentro de <code>videos/</code>).
+            </div>
         </div>
 
         <div class="learning-points">
-            <h4>¿Qué aprenderás?</h4>
-            <ul>
-                <li><i class="fas fa-check-circle"></i> Conceptos clave para mejorar tu gestión.</li>
-                <li><i class="fas fa-check-circle"></i> Aplicación directa en tu negocio.</li>
+            <h4>¿Qué aprenderás en este video?</h4>
+            <ul id="video-points">
+                <!-- Se llena con JS -->
             </ul>
         </div>
 
-        <div style="display: flex; gap: 10px; margin-bottom: 60px;">
+        <div style="display: flex; gap: 10px;">
             <button class="fixed-bottom-btn" style="position: relative; flex: 1; background: white; color: var(--primary); border: 2px solid var(--primary); left: 0; transform: none; bottom: 0; box-shadow: none;" onclick="showView('view-detail')">< Volver</button>
-            <button class="fixed-bottom-btn" style="position: relative; flex: 1; left: 0; transform: none; bottom: 0; box-shadow: none;" onclick="openQuiz()">Siguiente ></button>
+            <button class="fixed-bottom-btn" style="position: relative; flex: 1.4; left: 0; transform: none; bottom: 0; box-shadow: none;" onclick="openQuiz(0)">Ir a las preguntas ></button>
         </div>
     </div>
 
     <!-- VISTA 4: CUESTIONARIO (QUIZ) -->
     <div id="view-quiz" class="view-container sub-view">
-        <div class="header-title" style="justify-content: space-between; font-size: 18px;">
-            <i class="fas fa-chevron-left back-btn" onclick="showView('view-video')"></i>
-            Cuestionario
+        <div class="header-title" style="justify-content: space-between; font-size: 17px;">
+            <i class="fas fa-chevron-left back-btn" onclick="openVideo()" title="Volver al video"></i>
+            <span id="quiz-progress-label">Pregunta 1 de 3</span>
             <i class="fas fa-times back-btn" onclick="showView('view-list')"></i>
         </div>
+
+        <div class="dots" id="quiz-dots"></div>
         
         <div class="mascot-box">
-            <div class="mascot-img">🤔💧</div>
-            <div class="speech-bubble">¡Demuestra lo que aprendiste! Responde la siguiente pregunta para avanzar:</div>
+            <div class="mascot-img" id="quiz-mascot">🤔💧</div>
+            <div class="speech-bubble" id="quiz-bubble">¡Demuestra lo que aprendiste en el video! Responde para continuar:</div>
         </div>
 
         <div class="quiz-question" id="quiz-q">¿Pregunta?</div>
@@ -199,20 +227,25 @@
             <!-- Opciones generadas por JS -->
         </div>
 
-        <button id="btn-quiz-next" class="fixed-bottom-btn" disabled onclick="finishClass()">Terminar Clase</button>
+        <div id="quiz-explanation" class="explanation-box">
+            <h5><i class="fas fa-check-circle"></i> ¡Correcto! Explicación</h5>
+            <p id="quiz-explanation-text"></p>
+        </div>
+
+        <button id="btn-quiz-next" class="fixed-bottom-btn" disabled onclick="nextQuestion()">Siguiente pregunta</button>
     </div>
 
     <!-- VISTA 5: FELICITACIONES -->
     <div id="view-success" class="view-container sub-view success-screen">
         <div class="mascot-img">🎓💧</div>
         
-        <div class="speech-bubble" style="border-radius: 20px; text-align: center; padding: 24px; margin-bottom: 40px; font-size: 18px;">
+        <div class="speech-bubble" style="border-radius: 20px; text-align: center; padding: 24px; margin-bottom: 30px; font-size: 17px;">
             ¡Excelente trabajo, <span id="nombre-user">Dulce</span>! <br><br>
-            Has completado la lección con éxito.
+            Has completado <strong id="success-module-name">el módulo</strong> con éxito.
         </div>
 
-        <button class="fixed-bottom-btn" style="position: relative; left: 0; transform: none; bottom: 0; margin-bottom: 12px; width: 100%;" onclick="showView('view-list')"><i class="fas fa-book-open"></i> Ver más cursos</button>
-        <a href="index.html" class="fixed-bottom-btn" style="position: relative; left: 0; transform: none; bottom: 0; background: transparent; color: var(--text-muted); box-shadow: none; width: 100%; border: 2px solid var(--border-light);"><i class="fas fa-home"></i> Volver al inicio</a>
+        <button class="fixed-bottom-btn" style="position: relative; left: 0; transform: none; bottom: 0; margin-bottom: 12px; width: 100%;" onclick="showView('view-list')"><i class="fas fa-book-open"></i> Ver más módulos</button>
+        <a href="index.html" class="fixed-bottom-btn" style="position: relative; left: 0; transform: none; bottom: 0; background: transparent; color: var(--text-muted); box-shadow: none; width: 100%; border: 2px solid var(--border-light); display: block;"><i class="fas fa-home"></i> Volver al inicio</a>
     </div>
 
     <!-- Menú Inferior -->
@@ -225,51 +258,131 @@
 </div>
 
 <script>
-    // BASE DE DATOS DE CURSOS
+    // BASE DE DATOS DE MÓDULOS, VIDEOS Y PREGUNTAS
     const dbCursos = {
-        'financiera': {
-            titulo: "Educación Financiera Básica", icon: "fa-wallet", color: "#047857", bg: "var(--c-green-light)", iconEmoji: "📊",
-            desc: "Aprende a organizar tus finanzas personales y las de tu negocio, controlar tus costos y entender el entorno económico.",
-            clases: ["Introducción a la Economía", "Presupuesto y Ahorro", "Separar el dinero", "El Crédito"],
-            pregunta: "¿Por qué es importante separar el dinero de tu negocio del dinero personal?",
-            opciones: [
-                { texto: "Para pagar más impuestos.", correcto: false },
-                { texto: "Para saber si el negocio realmente está dando ganancias.", correcto: true },
-                { texto: "No es importante, todo va al mismo bolsillo.", correcto: false }
+        'modulo1': {
+            id: 'modulo1',
+            titulo: "Módulo 1: Costos vs. Gastos",
+            color: "#047857",
+            bg: "var(--c-green-light)",
+            iconEmoji: "⚖️",
+            desc: "Comprende la diferencia fundamental entre costos y gastos, cómo se registran en los estados financieros y cómo clasificar tus desembolsos.",
+            videoSrc: "modulo1.mp4",
+            puntos: [
+                "Diferencia entre costo (activo inventariable) y gasto operativo.",
+                "Registro en Balance General vs. Estado de Resultados.",
+                "Clasificación de publicidad, alquiler de oficinas y gerencia."
+            ],
+            preguntas: [
+                {
+                    pregunta: "1. ¿Cuál es la diferencia fundamental entre un costo y un gasto en contabilidad?",
+                    opciones: [
+                        { texto: "A) El costo es un desembolso administrativo y el gasto se usa únicamente para comprar maquinaria.", correcto: false },
+                        { texto: "B) El costo está vinculado directamente a la producción o adquisición de bienes y se considera un activo inventariable, mientras que el gasto sostiene las operaciones generales de administración y ventas.", correcto: true },
+                        { texto: "C) El costo nunca se recupera al vender el bien y el gasto sí se recupera directamente.", correcto: false }
+                    ],
+                    explicacion: "El costo representa el dinero invertido directamente en la producción o prestación de servicios (como materias primas y mano de obra directa), considerándose un activo que se recupera al vender el producto. En cambio, el gasto cubre las operaciones generales (administración, distribución, publicidad) y se deduce directamente en el estado de resultados del periodo."
+                },
+                {
+                    pregunta: "2. ¿Por qué los costos se registran en el Balance General y los gastos en el Estado de Resultados?",
+                    opciones: [
+                        { texto: "A) Porque los costos forman parte del inventario (activo) hasta que el producto se vende, mientras que los gastos son desembolsos del periodo que sostienen la gestión y administración.", correcto: true },
+                        { texto: "B) Porque los gastos siempre se convierten en maquinaria de largo plazo.", correcto: false },
+                        { texto: "C) Porque los costos representan únicamente deudas bancarias.", correcto: false }
+                    ],
+                    explicacion: "Los costos forman parte del inventario como un activo en el Balance General hasta el momento de su venta. Por su parte, los gastos no son inventariables ni se incorporan al producto, por lo que se descuentan directamente de los ingresos en el Estado de Resultados."
+                },
+                {
+                    pregunta: "3. ¿Cómo se clasifican desembolsos como la publicidad, el alquiler de oficinas administrativas y los salarios de gerencia?",
+                    opciones: [
+                        { texto: "A) Como costos directos de fabricación.", correcto: false },
+                        { texto: "B) Como inversiones en activos fijos.", correcto: false },
+                        { texto: "C) Como gastos operativos (de administración y de ventas).", correcto: true }
+                    ],
+                    explicacion: "Estos desembolsos corresponden a gastos administrativos (sueldos de gerencia, oficina) y gastos de ventas (publicidad, marketing), destinados a la gestión y comercialización general del negocio."
+                }
             ]
         },
-        'gestion': {
-            titulo: "Gestión de tu Negocio", icon: "fa-store", color: "#D97706", bg: "var(--c-orange)", iconEmoji: "🏪",
-            desc: "Organiza tu negocio, mejora tu planificación diaria y controla tu inventario paso a paso.",
-            clases: ["Conoce tu negocio", "Organiza tus costos", "Controla tus ingresos", "Planifica tus ventas"],
-            pregunta: "¿Cuál es el primer paso para organizar tus costos?",
-            opciones: [
-                { texto: "Registrar todo lo que gastas al día.", correcto: true },
-                { texto: "Comprar más mercadería.", correcto: false },
-                { texto: "Pedir un préstamo al banco.", correcto: false }
+        'modulo2': {
+            id: 'modulo2',
+            titulo: "Módulo 2: Costos Fijos y Variables",
+            color: "#D97706",
+            bg: "var(--c-orange)",
+            iconEmoji: "🎚️",
+            desc: "Aprende a distinguir los costos que no cambian sin importar cuánto produzcas frente a los que varían directamente con tu volumen de fabricación.",
+            videoSrc: "modulo2.mp4",
+            puntos: [
+                "Qué son los costos fijos (ej. alquiler de la planta).",
+                "Qué son los costos variables (ej. tela o materia prima).",
+                "Cómo impacta el nivel de producción en tus costos totales."
+            ],
+            preguntas: [
+                {
+                    pregunta: "¿En qué se diferencia un costo fijo de un costo variable?",
+                    opciones: [
+                        { texto: "A) El costo fijo cambia con cada unidad producida y el variable nunca cambia.", correcto: false },
+                        { texto: "B) El costo fijo permanece constante independientemente del volumen de producción, mientras que el costo variable cambia según el nivel de fabricación.", correcto: true },
+                        { texto: "C) Los costos fijos se pagan solo una vez al año y los variables se pagan a diario.", correcto: false }
+                    ],
+                    explicacion: "Los costos fijos (como el alquiler de la planta) se mantienen constantes sin importar cuánto se produzca. Los costos variables (como la tela o materia prima) aumentan o disminuyen directamente según la cantidad de unidades fabricadas."
+                }
             ]
         },
-        'economia': {
-            titulo: "Economía para Emprendedores", icon: "fa-chart-line", color: "#1D4ED8", bg: "var(--c-blue)", iconEmoji: "📈",
-            desc: "Domina conceptos de rentabilidad, punto de equilibrio, inflación y fijación de precios.",
-            clases: ["¿Qué es la rentabilidad?", "Fijación de precios", "Punto de equilibrio", "La inflación en las ventas"],
-            pregunta: "¿Qué significa el 'Punto de Equilibrio'?",
-            opciones: [
-                { texto: "Cuando ganas mucho dinero.", correcto: false },
-                { texto: "El momento en que tus ventas cubren exactamente todos tus costos (no pierdes ni ganas).", correcto: true },
-                { texto: "Cuando logras pagar tus deudas.", correcto: false }
+        'modulo3': {
+            id: 'modulo3',
+            titulo: "Módulo 3: Presupuesto y Ahorro",
+            color: "#1D4ED8",
+            bg: "var(--c-blue)",
+            iconEmoji: "🐷",
+            desc: "Domina el uso del presupuesto como herramienta de control financiero e incorpora el ahorro como un hábito prioritario.",
+            videoSrc: "modulo3.mp4",
+            puntos: [
+                "Qué es un presupuesto y cómo evita el endeudamiento.",
+                "Estimación anticipada de ingresos y egresos.",
+                "El principio de 'pagarse a uno mismo primero' para ahorrar."
+            ],
+            preguntas: [
+                {
+                    pregunta: "1. ¿Qué es un presupuesto y cuál es su función principal?",
+                    opciones: [
+                        { texto: "A) Es una lista de deudas pasadas que ya no se pueden modificar.", correcto: false },
+                        { texto: "B) Es un plan financiero proyectado en términos monetarios que estima ingresos y gastos para controlar el dinero y evitar el endeudamiento.", correcto: true },
+                        { texto: "C) Es una reserva de dinero que solo se utiliza para comprar activos fijos.", correcto: false }
+                    ],
+                    explicacion: "El presupuesto estima de forma anticipada los ingresos y egresos (fijos y variables) para un periodo determinado, sirviendo como herramienta de planificación y control para evitar el déficit."
+                },
+                {
+                    pregunta: "2. En una gestión financiera sana, ¿cómo debe integrarse el ahorro dentro del presupuesto?",
+                    opciones: [
+                        { texto: "A) Como una partida fija prioritaria desde el inicio (\"pagarse a uno mismo primero\").", correcto: true },
+                        { texto: "B) Guardando únicamente el dinero sobrante a fin de mes si queda algo.", correcto: false },
+                        { texto: "C) El ahorro no debe formar parte del presupuesto.", correcto: false }
+                    ],
+                    explicacion: "En finanzas sanas, el ahorro no se contempla como lo que sobra al final del periodo, sino como un rubro prioritario asignado desde el inicio en el presupuesto para hacer frente a imprevistos o metas futuras."
+                }
             ]
         }
     };
 
     let cursoActual = null;
+    let indicePreguntaActual = 0;
 
     document.addEventListener("DOMContentLoaded", () => {
         const nombreGuardado = localStorage.getItem('yaku_nombre');
         if (nombreGuardado) document.getElementById('nombre-user').innerText = nombreGuardado;
+        actualizarBarrasProgreso();
     });
 
+    function pausarVideo() {
+        const video = document.getElementById('clase-video');
+        if (video && !video.paused) {
+            video.pause();
+        }
+    }
+
     function showView(viewId) {
+        if (viewId !== 'view-video') pausarVideo();
+
         document.querySelectorAll('.view-container').forEach(view => {
             view.classList.remove('active-view');
             view.style.display = 'none';
@@ -281,12 +394,23 @@
 
         const nav = document.getElementById('main-nav');
         nav.style.display = (viewId === 'view-list') ? 'flex' : 'none';
+
+        if (viewId === 'view-list') {
+            actualizarBarrasProgreso();
+        }
+    }
+
+    function renderDots(containerId, totalPasos, pasoActivo) {
+        let html = '';
+        for (let i = 0; i < totalPasos; i++) {
+            html += `<div class="dot ${i === pasoActivo ? 'active' : ''}"></div>`;
+        }
+        document.getElementById(containerId).innerHTML = html;
     }
 
     function openCourse(id) {
         cursoActual = dbCursos[id];
         
-        // Llenar datos de la pantalla de detalle
         document.getElementById('detail-title').innerText = cursoActual.titulo;
         document.getElementById('detail-desc').innerText = cursoActual.desc;
         
@@ -295,67 +419,168 @@
         hero.style.color = cursoActual.color;
         hero.innerText = cursoActual.iconEmoji;
 
-        // Llenar lista de clases dinámicamente
+        // Ruta del módulo: primero el video, luego las preguntas
         const container = document.getElementById('classes-container');
-        container.innerHTML = '';
-        cursoActual.clases.forEach((clase, index) => {
-            container.innerHTML += `
-                <div class="class-item" onclick="openVideo()">
-                    <i class="fas fa-play play-icon"></i>
-                    <span class="class-title">Clase ${index + 1}: ${clase}</span>
-                    <span class="class-duration">5 min</span>
-                </div>
-            `;
-        });
-        
-        // Preparar título del video
-        document.getElementById('video-title').innerText = cursoActual.clases[0];
+        const totalPreg = cursoActual.preguntas.length;
+        container.innerHTML = `
+            <div class="class-item" onclick="openVideo()">
+                <i class="fas fa-play-circle play-icon"></i>
+                <span class="class-title">1. Video explicativo: ${cursoActual.titulo}</span>
+                <span class="class-duration">1 min</span>
+            </div>
+            <div class="class-item" onclick="openQuiz(0)">
+                <i class="fas fa-list-check play-icon"></i>
+                <span class="class-title">2. Cuestionario de evaluación (${totalPreg} ${totalPreg === 1 ? 'pregunta' : 'preguntas'})</span>
+                <span class="class-duration">Quiz</span>
+            </div>
+        `;
 
         showView('view-detail');
     }
 
     function openVideo() {
+        const totalPasos = 1 + cursoActual.preguntas.length;
+        document.getElementById('video-step-label').innerText = `Video • Paso 1 de ${totalPasos}`;
+        document.getElementById('video-title').innerText = cursoActual.titulo;
+        renderDots('video-dots', totalPasos, 0);
+
+        // Cargar video: busca primero en la raíz (modulo1.mp4) y si falla, prueba en videos/modulo1.mp4
+        const videoEl = document.getElementById('clase-video');
+        const errorBox = document.getElementById('video-error-msg');
+        const errorPath = document.getElementById('video-path-txt');
+
+        let intentoSubcarpeta = false;
+        videoEl.style.display = 'block';
+        errorBox.style.display = 'none';
+        errorPath.innerText = cursoActual.videoSrc;
+
+        videoEl.onerror = () => {
+            if (!intentoSubcarpeta) {
+                intentoSubcarpeta = true;
+                videoEl.src = 'videos/' + cursoActual.videoSrc;
+                videoEl.load();
+            } else {
+                videoEl.style.display = 'none';
+                errorBox.style.display = 'block';
+            }
+        };
+
+        videoEl.src = cursoActual.videoSrc;
+        videoEl.load();
+
+        // Puntos de aprendizaje
+        document.getElementById('video-points').innerHTML = cursoActual.puntos
+            .map(p => `<li><i class="fas fa-check-circle"></i> ${p}</li>`)
+            .join('');
+
         showView('view-video');
     }
 
-    function openQuiz() {
-        // Cargar pregunta y opciones
-        document.getElementById('quiz-q').innerText = cursoActual.pregunta;
+    function openQuiz(index) {
+        indicePreguntaActual = index;
+        const totalPreguntas = cursoActual.preguntas.length;
+        const totalPasos = 1 + totalPreguntas;
+        const qData = cursoActual.preguntas[indicePreguntaActual];
+
+        document.getElementById('quiz-progress-label').innerText = `Pregunta ${indicePreguntaActual + 1} de ${totalPreguntas}`;
+        renderDots('quiz-dots', totalPasos, 1 + indicePreguntaActual);
+
+        document.getElementById('quiz-mascot').innerText = '🤔💧';
+        document.getElementById('quiz-bubble').innerText = '¡Demuestra lo que aprendiste en el video! Selecciona la respuesta correcta:';
+        document.getElementById('quiz-q').innerText = qData.pregunta;
+
         const optionsContainer = document.getElementById('quiz-options');
         optionsContainer.innerHTML = '';
-        
-        cursoActual.opciones.forEach((opcion, index) => {
-            optionsContainer.innerHTML += `
-                <button class="quiz-option" onclick="checkAnswer(this, ${opcion.correcto})">${opcion.texto}</button>
-            `;
+
+        qData.opciones.forEach((opcion) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.innerText = opcion.texto;
+            btn.onclick = () => checkAnswer(btn, opcion.correcto, qData.explicacion);
+            optionsContainer.appendChild(btn);
         });
-        
-        // Deshabilitar botón de siguiente hasta que responda bien
+
+        // Ocultar explicación hasta que responda correctamente
+        document.getElementById('quiz-explanation').style.display = 'none';
+
+        // Configurar botón siguiente
         const btnNext = document.getElementById('btn-quiz-next');
         btnNext.disabled = true;
         btnNext.style.background = "var(--text-muted)";
+        btnNext.innerText = (indicePreguntaActual < totalPreguntas - 1)
+            ? 'Siguiente pregunta >'
+            : 'Terminar módulo';
 
         showView('view-quiz');
     }
 
-    function checkAnswer(boton, esCorrecto) {
-        // Quitar estilos a los demás botones
+    function checkAnswer(boton, esCorrecto, explicacion) {
         document.querySelectorAll('.quiz-option').forEach(btn => {
             btn.classList.remove('correct', 'wrong');
         });
 
-        if(esCorrecto) {
+        const btnNext = document.getElementById('btn-quiz-next');
+        const expBox = document.getElementById('quiz-explanation');
+        const expText = document.getElementById('quiz-explanation-text');
+        const mascot = document.getElementById('quiz-mascot');
+        const bubble = document.getElementById('quiz-bubble');
+
+        if (esCorrecto) {
             boton.classList.add('correct');
-            const btnNext = document.getElementById('btn-quiz-next');
+            mascot.innerText = '😄💧';
+            bubble.innerText = '¡Muy bien! Respuesta correcta. Revisa la explicación y continúa.';
+            expText.innerText = explicacion;
+            expBox.style.display = 'block';
             btnNext.disabled = false;
             btnNext.style.background = "var(--primary)";
         } else {
             boton.classList.add('wrong');
+            mascot.innerText = '😅💧';
+            bubble.innerText = 'Casi... inténtalo de nuevo o vuelve un momento al video para repasarlo.';
+            expBox.style.display = 'none';
+            btnNext.disabled = true;
+            btnNext.style.background = "var(--text-muted)";
         }
     }
 
-    function finishClass() {
+    function nextQuestion() {
+        if (indicePreguntaActual < cursoActual.preguntas.length - 1) {
+            openQuiz(indicePreguntaActual + 1);
+        } else {
+            finishModule();
+        }
+    }
+
+    function finishModule() {
+        // Guardar progreso en localStorage
+        const progreso = JSON.parse(localStorage.getItem('yaku_progreso')) || {};
+        progreso[cursoActual.id] = 100;
+        localStorage.setItem('yaku_progreso', JSON.stringify(progreso));
+
+        document.getElementById('success-module-name').innerText = cursoActual.titulo;
         showView('view-success');
+    }
+
+    function actualizarBarrasProgreso() {
+        const progreso = JSON.parse(localStorage.getItem('yaku_progreso')) || {};
+        ['modulo1', 'modulo2', 'modulo3'].forEach(id => {
+            const pct = progreso[id] || 0;
+            const bar = document.getElementById('prog-bar-' + id);
+            const txt = document.getElementById('prog-txt-' + id);
+            const btn = document.getElementById('prog-btn-' + id);
+
+            if (bar) bar.style.width = pct + '%';
+            if (txt) txt.innerText = pct + '%';
+            if (btn) {
+                if (pct === 100) {
+                    btn.className = 'btn-action';
+                    btn.innerHTML = 'Repasar <i class="fas fa-redo"></i>';
+                } else {
+                    btn.className = 'btn-action primary';
+                    btn.innerHTML = 'Iniciar <i class="fas fa-chevron-right"></i>';
+                }
+            }
+        });
     }
 </script>
 </body>
