@@ -15,8 +15,8 @@
         .header-icon { font-size: 20px; color: var(--primary); }
 
         /* Controles de Pestañas */
-        .tabs-container { display: flex; background: white; padding: 5px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-        .tab-btn { flex: 1; text-align: center; padding: 10px 0; border-radius: 16px; font-weight: 800; font-size: 13px; color: var(--text-muted); cursor: pointer; transition: 0.3s; border: none; background: transparent; }
+        .tabs-container { display: flex; background: white; padding: 5px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); gap: 4px; }
+        .tab-btn { flex: 1; text-align: center; padding: 10px 4px; border-radius: 16px; font-weight: 800; font-size: 12px; color: var(--text-muted); cursor: pointer; transition: 0.3s; border: none; background: transparent; }
         .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(91, 77, 200, 0.2); }
 
         /* Vistas de Pestañas */
@@ -31,6 +31,7 @@
         .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px;}
         .badge.green { background: #DDF3D6; color: #065F46; }
         .badge.red { background: #FEE2E2; color: #991B1B; }
+        .badge.neutral { background: #F3F4F6; color: #4B5563; }
         .big-amount { font-size: 32px; font-weight: 900; color: var(--text-dark); margin: 5px 0; }
         
         .icon-box { width: 45px; height: 45px; border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 20px; }
@@ -49,11 +50,37 @@
 
         /* Listas y Botones */
         .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .list-header h3 { font-size: 15px; font-weight: 800; color: var(--text-dark); }
+        .list-header h3 { font-size: 15px; font-weight: 800; color: var(--text-dark); margin: 0; }
         .list-header a { font-size: 12px; font-weight: 800; color: var(--primary); text-decoration: none; }
         .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F3F4F6; }
+        .tx-item:last-child { border-bottom: none; }
         
-        .btn-action { width: 100%; background: var(--primary); color: white; border: none; border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 800; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; margin-top: 10px; }
+        .btn-action { width: 100%; background: var(--primary); color: white; border: none; border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 800; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; margin-top: 10px; box-sizing: border-box; }
+
+        /* Estilos de Flujo de Caja */
+        .btn-refresh { background: #F0EDFF; color: var(--primary); border: none; border-radius: 10px; padding: 6px 12px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+        .btn-refresh:active { transform: scale(0.96); }
+
+        /* Filtro por método de pago */
+        .filter-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 15px; scrollbar-width: none; }
+        .filter-scroll::-webkit-scrollbar { display: none; }
+        .filter-chip { border: none; background: white; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 14px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: 0.2s; text-transform: capitalize; }
+        .filter-chip.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(91, 77, 200, 0.2); }
+
+        .flujo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .flujo-box { background: #F8F9FE; border-radius: 14px; padding: 12px; }
+        .flujo-box span { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
+        .flujo-box strong { font-size: 16px; font-weight: 900; }
+        .txt-green { color: #10B981; }
+        .txt-red { color: #EF4444; }
+
+        .flujo-table-wrap { overflow-x: auto; }
+        .flujo-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .flujo-table th { text-align: left; font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 8px 4px; border-bottom: 2px solid #F3F4F6; text-transform: uppercase; }
+        .flujo-table th:not(:first-child), .flujo-table td:not(:first-child) { text-align: right; }
+        .flujo-table td { padding: 10px 4px; border-bottom: 1px solid #F3F4F6; font-weight: 800; color: var(--text-dark); white-space: nowrap; }
+        .flujo-table tr:last-child td { border-bottom: none; }
+        .saldo-sub { font-size: 11px; font-weight: 700; color: #6B7280; margin: 2px 0 0 0; }
     </style>
 </head>
 <body>
@@ -71,6 +98,7 @@
             <button class="tab-btn active" onclick="switchTab('resumen', this)">Resumen</button>
             <button class="tab-btn" onclick="switchTab('ingresos', this)">Ingresos</button>
             <button class="tab-btn" onclick="switchTab('gastos', this)">Gastos</button>
+            <button class="tab-btn" id="btn-tab-flujo" onclick="switchTab('flujo', this)">Flujo</button>
         </div>
 
         <!-- PESTAÑA: RESUMEN -->
@@ -115,7 +143,7 @@
                     </div>
                 </div>
                 <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #F3F4F6;">
-                    <a href="#" style="font-size: 13px; font-weight: 800; color: #8B5CF6; text-decoration: none;">Ver detalle completo ></a>
+                    <a href="#" onclick="event.preventDefault(); switchTab('flujo', document.getElementById('btn-tab-flujo'));" style="font-size: 13px; font-weight: 800; color: #8B5CF6; text-decoration: none;">Ver flujo de caja ></a>
                 </div>
             </div>
         </div>
@@ -170,6 +198,71 @@
             </div>
         </div>
 
+        <!-- PESTAÑA: FLUJO DE CAJA -->
+        <div id="tab-flujo" class="tab-content">
+            <!-- Filtro por método de pago -->
+            <div class="filter-scroll" id="filtros-metodo-flujo">
+                <!-- Generado dinámicamente por JavaScript -->
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="card-title" id="lbl-flujo-titulo">Flujo de caja neto</span>
+                        <div class="big-amount" id="lbl-flujo-neto">S/ 0.00</div>
+                        <span class="badge neutral" id="badge-flujo-estado">Sin movimientos</span>
+                    </div>
+                    <button class="btn-refresh" onclick="actualizarFinanzas(this)" title="Actualizar flujo de caja">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+
+                <div class="flujo-grid">
+                    <div class="flujo-box">
+                        <span><i class="fas fa-arrow-down txt-green"></i> Entradas</span>
+                        <strong class="txt-green" id="lbl-flujo-entradas">+ S/ 0.00</strong>
+                    </div>
+                    <div class="flujo-box">
+                        <span><i class="fas fa-arrow-up txt-red"></i> Salidas</span>
+                        <strong class="txt-red" id="lbl-flujo-salidas">- S/ 0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="list-header">
+                    <h3>Flujo por fecha</h3>
+                    <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);" id="lbl-flujo-count">0 días</span>
+                </div>
+                <div class="flujo-table-wrap">
+                    <table class="flujo-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Entradas</th>
+                                <th>Salidas</th>
+                                <th>Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-flujo-fechas">
+                            <!-- JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="list-header">
+                    <h3>Movimientos en caja</h3>
+                    <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Saldo acumulado</span>
+                </div>
+                <div id="lista-flujo-movimientos">
+                    <!-- JavaScript -->
+                </div>
+                <a href="registra.html" class="btn-action"><i class="fas fa-plus-circle"></i> Registrar movimiento</a>
+            </div>
+        </div>
+
     </div>
 
     <!-- Menú Inferior -->
@@ -181,6 +274,9 @@
 </div>
 
 <script>
+    // Estado del filtro de método de pago en Flujo de Caja
+    let filtroMetodoActual = 'todos';
+
     // Lógica para cambiar de pestañas
     function switchTab(tabId, btnElement) {
         document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -188,17 +284,86 @@
         
         document.getElementById('tab-' + tabId).classList.add('active');
         btnElement.classList.add('active');
+
+        actualizarFinanzas();
     }
 
     // Formatear Fecha
     function formatFecha(isoString) {
         const fecha = new Date(isoString);
+        if (isNaN(fecha.getTime())) return 'Hoy';
         const opciones = { day: 'numeric', month: 'short' };
         return fecha.toLocaleDateString('es-ES', opciones).replace('.', '');
     }
 
-    // Lógica de cálculo y renderizado de datos
-    document.addEventListener("DOMContentLoaded", () => {
+    // Formatear moneda con signo correcto
+    function formatSoles(monto) {
+        const signo = monto < 0 ? '-' : '';
+        return `${signo}S/ ${Math.abs(monto).toFixed(2)}`;
+    }
+
+    // Normalizar método de pago
+    function normalizarMetodo(metodo) {
+        const limpio = (metodo || 'Efectivo').toString().trim();
+        return limpio.length > 0 ? limpio : 'Efectivo';
+    }
+
+    // Escapar texto para evitar errores de HTML
+    function escaparHTML(texto) {
+        return String(texto)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // Renderizar botones de filtro de método de pago
+    function renderFiltrosMetodo(transacciones) {
+        const metodosMap = new Map();
+        transacciones.forEach(t => {
+            const nombre = normalizarMetodo(t.metodo);
+            const clave = nombre.toLowerCase();
+            if (!metodosMap.has(clave)) {
+                metodosMap.set(clave, nombre);
+            }
+        });
+
+        // Si el método seleccionado ya no existe, volver a "todos"
+        if (filtroMetodoActual !== 'todos' && !metodosMap.has(filtroMetodoActual)) {
+            filtroMetodoActual = 'todos';
+        }
+
+        const contenedor = document.getElementById('filtros-metodo-flujo');
+        let html = `<button class="filter-chip ${filtroMetodoActual === 'todos' ? 'active' : ''}" data-metodo="todos">Todos</button>`;
+
+        metodosMap.forEach((nombre, clave) => {
+            const activo = filtroMetodoActual === clave ? 'active' : '';
+            html += `<button class="filter-chip ${activo}" data-metodo="${escaparHTML(clave)}">${escaparHTML(nombre)}</button>`;
+        });
+
+        contenedor.innerHTML = html;
+        return metodosMap;
+    }
+
+    // Delegación de eventos para los chips de filtro
+    document.getElementById('filtros-metodo-flujo').addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        filtroMetodoActual = chip.getAttribute('data-metodo') || 'todos';
+        actualizarFinanzas();
+    });
+
+    // Lógica principal de cálculo y renderizado (actualizable)
+    function actualizarFinanzas(btnRefresh) {
+        if (btnRefresh) {
+            const icono = btnRefresh.querySelector('i');
+            if (icono) {
+                icono.classList.add('fa-spin');
+                setTimeout(() => icono.classList.remove('fa-spin'), 400);
+            }
+        }
+
         const transacciones = JSON.parse(localStorage.getItem('yaku_data')) || [];
         
         let ingresos = 0;
@@ -206,9 +371,12 @@
         let htmlIngresos = '';
         let htmlGastos = '';
 
+        // 1. Cálculo general para Resumen, Ingresos y Gastos
         transacciones.slice().reverse().forEach(t => {
-            const monto = parseFloat(t.monto);
+            const monto = parseFloat(t.monto) || 0;
             const fechaTxt = t.fecha ? formatFecha(t.fecha) : 'Hoy';
+            const categoriaTxt = escaparHTML(t.categoria || (t.tipo === 'venta' || t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto'));
+            const metodoTxt = escaparHTML(normalizarMetodo(t.metodo));
 
             if (t.tipo === 'venta' || t.tipo === 'ingreso') {
                 ingresos += monto;
@@ -217,8 +385,8 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <div style="width:38px; height:38px; border-radius:10px; background:#F0EDFF; color:#5B4DC8; display:flex; justify-content:center; align-items:center;"><i class="fas fa-money-bill-wave"></i></div>
                             <div>
-                                <p style="font-size:13px; font-weight:800; color:#1F2937; margin:0;">${t.categoria}</p>
-                                <p style="font-size:11px; font-weight:700; color:#9CA3AF; margin:0; text-transform:capitalize;">${fechaTxt} • ${t.metodo}</p>
+                                <p style="font-size:13px; font-weight:800; color:#1F2937; margin:0;">${categoriaTxt}</p>
+                                <p style="font-size:11px; font-weight:700; color:#9CA3AF; margin:0; text-transform:capitalize;">${fechaTxt} • ${metodoTxt}</p>
                             </div>
                         </div>
                         <p style="font-size:14px; font-weight:900; color:#10B981; margin:0;">+ S/ ${monto.toFixed(2)}</p>
@@ -230,8 +398,8 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <div style="width:38px; height:38px; border-radius:10px; background:#FEE2E2; color:#EF4444; display:flex; justify-content:center; align-items:center;"><i class="fas fa-receipt"></i></div>
                             <div>
-                                <p style="font-size:13px; font-weight:800; color:#1F2937; margin:0;">${t.categoria}</p>
-                                <p style="font-size:11px; font-weight:700; color:#9CA3AF; margin:0; text-transform:capitalize;">${fechaTxt} • ${t.metodo}</p>
+                                <p style="font-size:13px; font-weight:800; color:#1F2937; margin:0;">${categoriaTxt}</p>
+                                <p style="font-size:11px; font-weight:700; color:#9CA3AF; margin:0; text-transform:capitalize;">${fechaTxt} • ${metodoTxt}</p>
                             </div>
                         </div>
                         <p style="font-size:14px; font-weight:900; color:#EF4444; margin:0;">- S/ ${monto.toFixed(2)}</p>
@@ -241,8 +409,8 @@
 
         const saldo = ingresos - gastos;
 
-        // Escribir totales en el DOM
-        document.getElementById('lbl-saldo').innerText = `S/ ${saldo.toFixed(2)}`;
+        // Escribir totales generales en el DOM
+        document.getElementById('lbl-saldo').innerText = formatSoles(saldo);
         document.getElementById('lbl-sub-saldo').innerText = `+S/ ${ingresos.toFixed(2)} ingresos - S/ ${gastos.toFixed(2)} gastos`;
         
         document.getElementById('lbl-total-ingresos').innerText = `S/ ${ingresos.toFixed(2)}`;
@@ -251,19 +419,148 @@
         document.getElementById('lbl-total-gastos').innerText = `S/ ${gastos.toFixed(2)}`;
         document.getElementById('lbl-donut-gastos').innerText = `S/ ${gastos.toFixed(2)}`;
 
-        // Renderizar listas vacías si no hay datos
         document.getElementById('lista-ingresos').innerHTML = htmlIngresos || '<p style="font-size:12px; color:#9CA3AF; text-align:center; padding:10px;">Sin ingresos recientes</p>';
         document.getElementById('lista-gastos').innerHTML = htmlGastos || '<p style="font-size:12px; color:#9CA3AF; text-align:center; padding:10px;">Sin gastos recientes</p>';
 
-        // Calcular y pintar gráfico de anillo (Donut)
+        // Gráfico Donut
         const totalTotal = ingresos + gastos;
         if (totalTotal > 0) {
             const pctIngreso = Math.round((ingresos / totalTotal) * 100);
-            // El gráfico pinta verde hasta el porcentaje de ingreso, y el resto púrpura (gasto)
             document.getElementById('donut-grafico').style.background = `conic-gradient(#10B981 0% ${pctIngreso}%, #5B4DC8 ${pctIngreso}% 100%)`;
         } else {
             document.getElementById('donut-grafico').style.background = '#F3F4F6';
         }
+
+        // 2. Cálculo de Flujo de Caja (con filtro por método de pago)
+        const metodosMap = renderFiltrosMetodo(transacciones);
+
+        const tituloFlujo = filtroMetodoActual === 'todos'
+            ? 'Flujo de caja neto'
+            : `Flujo neto • ${metodosMap.get(filtroMetodoActual)}`;
+        document.getElementById('lbl-flujo-titulo').innerText = tituloFlujo;
+
+        // Ordenar cronológicamente y filtrar por el método seleccionado
+        const cronologicasFiltradas = transacciones
+            .map((t, index) => ({
+                ...t,
+                _index: index,
+                _time: t.fecha && !isNaN(new Date(t.fecha).getTime()) ? new Date(t.fecha).getTime() : index,
+                _metodoNorm: normalizarMetodo(t.metodo)
+            }))
+            .filter(t => filtroMetodoActual === 'todos' || t._metodoNorm.toLowerCase() === filtroMetodoActual)
+            .sort((a, b) => a._time - b._time || a._index - b._index);
+
+        let entradasFlujo = 0;
+        let salidasFlujo = 0;
+        let saldoAcumulado = 0;
+        const flujoPorFecha = {};
+        const movimientosConSaldo = [];
+
+        cronologicasFiltradas.forEach(t => {
+            const monto = parseFloat(t.monto) || 0;
+            const esEntrada = (t.tipo === 'venta' || t.tipo === 'ingreso');
+            const fechaTxt = t.fecha ? formatFecha(t.fecha) : 'Hoy';
+
+            if (esEntrada) {
+                entradasFlujo += monto;
+                saldoAcumulado += monto;
+            } else {
+                salidasFlujo += monto;
+                saldoAcumulado -= monto;
+            }
+
+            if (!flujoPorFecha[fechaTxt]) {
+                flujoPorFecha[fechaTxt] = { fecha: fechaTxt, entradas: 0, salidas: 0, saldoFinal: 0 };
+            }
+            if (esEntrada) {
+                flujoPorFecha[fechaTxt].entradas += monto;
+            } else {
+                flujoPorFecha[fechaTxt].salidas += monto;
+            }
+            flujoPorFecha[fechaTxt].saldoFinal = saldoAcumulado;
+
+            movimientosConSaldo.push({
+                categoria: escaparHTML(t.categoria || (esEntrada ? 'Ingreso' : 'Gasto')),
+                metodo: escaparHTML(t._metodoNorm),
+                fechaTxt,
+                monto,
+                esEntrada,
+                saldoTrasMov: saldoAcumulado
+            });
+        });
+
+        const saldoFlujo = entradasFlujo - salidasFlujo;
+
+        document.getElementById('lbl-flujo-neto').innerText = formatSoles(saldoFlujo);
+        document.getElementById('lbl-flujo-entradas').innerText = `+ S/ ${entradasFlujo.toFixed(2)}`;
+        document.getElementById('lbl-flujo-salidas').innerText = `- S/ ${salidasFlujo.toFixed(2)}`;
+
+        const badgeFlujo = document.getElementById('badge-flujo-estado');
+        if (cronologicasFiltradas.length === 0) {
+            badgeFlujo.className = 'badge neutral';
+            badgeFlujo.innerHTML = '<i class="fas fa-minus"></i> Sin movimientos';
+        } else if (saldoFlujo > 0) {
+            badgeFlujo.className = 'badge green';
+            badgeFlujo.innerHTML = '<i class="fas fa-arrow-up"></i> Flujo positivo';
+        } else if (saldoFlujo < 0) {
+            badgeFlujo.className = 'badge red';
+            badgeFlujo.innerHTML = '<i class="fas fa-arrow-down"></i> Flujo negativo';
+        } else {
+            badgeFlujo.className = 'badge neutral';
+            badgeFlujo.innerHTML = '<i class="fas fa-equals"></i> Flujo equilibrado';
+        }
+
+        // Renderizar tabla de Flujo por Fecha (más reciente arriba)
+        const diasFlujo = Object.values(flujoPorFecha).reverse();
+        document.getElementById('lbl-flujo-count').innerText = `${diasFlujo.length} ${diasFlujo.length === 1 ? 'día' : 'días'}`;
+
+        if (diasFlujo.length > 0) {
+            document.getElementById('tabla-flujo-fechas').innerHTML = diasFlujo.map(d => `
+                <tr>
+                    <td style="text-transform: capitalize;">${d.fecha}</td>
+                    <td class="txt-green">${d.entradas > 0 ? '+' + d.entradas.toFixed(2) : '0.00'}</td>
+                    <td class="txt-red">${d.salidas > 0 ? '-' + d.salidas.toFixed(2) : '0.00'}</td>
+                    <td style="color: ${d.saldoFinal < 0 ? '#EF4444' : '#1F2937'};">${formatSoles(d.saldoFinal)}</td>
+                </tr>
+            `).join('');
+        } else {
+            document.getElementById('tabla-flujo-fechas').innerHTML = `
+                <tr><td colspan="4" style="text-align:center; color:#9CA3AF; padding:15px;">Sin movimientos para este filtro</td></tr>
+            `;
+        }
+
+        // Renderizar historial de caja con saldo acumulado (más reciente arriba)
+        if (movimientosConSaldo.length > 0) {
+            document.getElementById('lista-flujo-movimientos').innerHTML = movimientosConSaldo.reverse().map(m => `
+                <div class="tx-item">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div style="width:38px; height:38px; border-radius:10px; background:${m.esEntrada ? '#DDF3D6' : '#FEE2E2'}; color:${m.esEntrada ? '#10B981' : '#EF4444'}; display:flex; justify-content:center; align-items:center;">
+                            <i class="fas ${m.esEntrada ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+                        </div>
+                        <div>
+                            <p style="font-size:13px; font-weight:800; color:#1F2937; margin:0;">${m.categoria}</p>
+                            <p style="font-size:11px; font-weight:700; color:#9CA3AF; margin:0; text-transform:capitalize;">${m.fechaTxt} • ${m.metodo}</p>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <p style="font-size:14px; font-weight:900; color:${m.esEntrada ? '#10B981' : '#EF4444'}; margin:0;">
+                            ${m.esEntrada ? '+' : '-'} S/ ${m.monto.toFixed(2)}
+                        </p>
+                        <p class="saldo-sub">Saldo: ${formatSoles(m.saldoTrasMov)}</p>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            document.getElementById('lista-flujo-movimientos').innerHTML = '<p style="font-size:12px; color:#9CA3AF; text-align:center; padding:10px;">Sin movimientos en caja</p>';
+        }
+    }
+
+    // Actualización automática al cargar, volver a la pestaña o modificar localStorage
+    document.addEventListener("DOMContentLoaded", () => actualizarFinanzas());
+    window.addEventListener("pageshow", () => actualizarFinanzas());
+    window.addEventListener("focus", () => actualizarFinanzas());
+    window.addEventListener("storage", (e) => {
+        if (e.key === 'yaku_data') actualizarFinanzas();
     });
 </script>
 </body>
